@@ -24,17 +24,20 @@ public class ArquivoXML {
       Element root = document.createElement("Funcionários");
       document.appendChild(root);
 
+
       for (Funcionario func : funcionario) {
+        Element elemento = document.createElement("Funcionário");
+        root.appendChild(elemento);
         Element id = document.createElement("ID");
-        root.appendChild(id);
+        elemento.appendChild(id);
         id.appendChild(document.createTextNode(func.getId()));
 
         Element nome = document.createElement("NOME");
-        root.appendChild(nome);
+        elemento.appendChild(nome);
         nome.appendChild(document.createTextNode(func.getNome()));
 
         Element cargo = document.createElement("CARGO");
-        root.appendChild(cargo);
+        elemento.appendChild(cargo);
         cargo.appendChild(document.createTextNode(func.getCargo()));
 
         TransformerFactory tf = TransformerFactory.newInstance();
